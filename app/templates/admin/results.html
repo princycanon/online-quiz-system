@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Results - {{ quiz.title }}{% endblock %}
+{% block content %}
+<h1>Results: {{ quiz.title }}</h1>
+{% for result in results %}
+<article class="card">
+  <strong>{{ result.student.name }}</strong>
+  <span>{{ result.score }} / {{ result.total_marks }}</span>
+  <small>Submitted {{ result.submitted_at.strftime('%Y-%m-%d %H:%M') }}</small>
+</article>
+{% else %}
+<p>No submissions yet.</p>
+{% endfor %}
+{% endblock %}

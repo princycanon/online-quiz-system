@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ result.quiz.title }}</h1>
+  <p class="score">{{ result.score }} / {{ result.total_marks }}</p>
+  <p>Submitted {{ result.submitted_at.strftime('%Y-%m-%d %H:%M') }}</p>
+</section>
+{% for response in result.responses %}
+<article class="card">
+  <h3>{{ loop.index }}. {{ response.question.text }}</h3>
+  <p>
+    Your answer:
+    {% if response.selected_option %}{{ response.selected_option.text }}{% else %}No answer{% endif %}
+  </p>
+  <p>Correct answer:
+    {% for option in response.question.options if option.is_correct %}
+      {{ option.text }}
+    {% endfor %}
+  </p>
+</article>
+{% endfor %}
+{% endblock %}

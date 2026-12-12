@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Create Quiz{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create Quiz</h1>
+  <form method="post">
+    <label>Title <input type="text" name="title" required maxlength="200"></label>
+    <label>Description <textarea name="description" maxlength="5000"></textarea></label>
+    <label>Time limit (minutes) <input type="number" name="time_limit" min="1" max="180" required></label>
+    <button type="submit">Create</button>
+  </form>
+</section>
+{% endblock %}

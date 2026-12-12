@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Available Quizzes{% endblock %}
+{% block content %}
+<h1>Available Quizzes</h1>
+{% for quiz in quizzes %}
+<article class="card">
+  <h2>{{ quiz.title }}</h2>
+  <p>{{ quiz.description or "No description" }}</p>
+  <p>{{ quiz.time_limit_minutes }} minutes · {{ quiz.questions|length }} questions</p>
+  {% if quiz.id in submitted_quiz_ids %}
+    <a class="button" href="{{ url_for('student.take_quiz', quiz_id=quiz.id) }}">View Result</a>
+  {% else %}
+    <a class="button" href="{{ url_for('student.take_quiz', quiz_id=quiz.id) }}">Start Quiz</a>
+  {% endif %}
+</article>
+{% else %}
+<p>No published quizzes available.</p>
+{% endfor %}
+{% endblock %}
